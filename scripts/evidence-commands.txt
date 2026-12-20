@@ -1,0 +1,4 @@
+# One shell command per line. Examples (uncomment when the lab stack exists):
+# terraform -chdir=terraform/20-lab output
+# aws elbv2 describe-target-health --target-group-arn "$TG_ARN"
+# ansible all -m ping
