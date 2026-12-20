@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars (git-ignored) and edit.
+owner       = "your-name"
+domain_name = "example.com"
+
+# Phase 2: change to true only after the registrar uses the Route 53 name servers.
+enable_certificate = false

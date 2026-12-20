@@ -2,9 +2,12 @@ SHELL := /usr/bin/env bash
 export PROJECT ?= aws-multiaz-linux-web-platform
 export REGION  ?= eu-central-1
 LAB_DIR := terraform/20-lab
+PERSIST_DIR := terraform/10-persistent
+STATE_BUCKET = $(shell terraform -chdir=terraform/00-bootstrap output -raw state_bucket 2>/dev/null)
+BACKEND_ARGS = -backend-config="bucket=$(STATE_BUCKET)" -backend-config="key=10-persistent/terraform.tfstate" -backend-config="region=$(REGION)" -backend-config="encrypt=true" -backend-config="use_lockfile=true"
 .DEFAULT_GOAL := help
 
-.PHONY: help fmt validate lint bootstrap up down evidence verify-clean
+.PHONY: help fmt validate lint bootstrap persistent-init persistent-plan persistent-apply up down evidence verify-clean
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-14s %s\n", $$1, $$2}'
@@ -22,6 +25,16 @@ lint: ## tflint and shellcheck
 bootstrap: ## One-time: create state bucket, budget and GitHub OIDC role (local state)
 	terraform -chdir=terraform/00-bootstrap init
 	terraform -chdir=terraform/00-bootstrap apply
+
+persistent-init: ## Init the persistent stack on the S3 backend
+	@test -n "$(STATE_BUCKET)" || { echo "Run make bootstrap first"; exit 1; }
+	terraform -chdir=$(PERSIST_DIR) init $(BACKEND_ARGS)
+
+persistent-plan: persistent-init ## Show what the persistent stack would change
+	terraform -chdir=$(PERSIST_DIR) plan
+
+persistent-apply: persistent-init ## Apply the persistent stack (asks for confirmation)
+	terraform -chdir=$(PERSIST_DIR) apply
 
 up: ## Create the lab stack (shows the plan, asks before applying)
 	@test -d $(LAB_DIR) || { echo "$(LAB_DIR) does not exist yet"; exit 1; }
