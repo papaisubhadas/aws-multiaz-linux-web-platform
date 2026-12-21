@@ -1,0 +1,11 @@
+$ terraform -chdir=terraform/10-persistent output
+backup_bucket = "aws-multiaz-linux-web-platform-backups-<ACCOUNT_ID>"
+backup_kms_key_arn = "arn:aws:kms:eu-central-1:<ACCOUNT_ID>:key/0848e670-a63f-4c0c-8499-8b4216610f93"
+certificate_arn = "arn:aws:acm:eu-central-1:<ACCOUNT_ID>:certificate/142e8ada-430b-4f68-b178-44a02cb306e4"
+name_servers = tolist([
+  "ns-1260.awsdns-29.org",
+  "ns-1860.awsdns-40.co.uk",
+  "ns-450.awsdns-56.com",
+  "ns-703.awsdns-23.net",
+])
+zone_id = "Z0749552DRSEJ5TG3CAE"

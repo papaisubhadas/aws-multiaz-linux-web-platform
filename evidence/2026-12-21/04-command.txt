@@ -1,0 +1,19 @@
+$ aws s3api get-bucket-encryption --bucket "$(terraform -chdir=terraform/10-persistent output -raw backup_bucket)"
+{
+    "ServerSideEncryptionConfiguration": {
+        "Rules": [
+            {
+                "ApplyServerSideEncryptionByDefault": {
+                    "SSEAlgorithm": "aws:kms",
+                    "KMSMasterKeyID": "arn:aws:kms:eu-central-1:<ACCOUNT_ID>:key/0848e670-a63f-4c0c-8499-8b4216610f93"
+                },
+                "BucketKeyEnabled": true,
+                "BlockedEncryptionTypes": {
+                    "EncryptionType": [
+                        "SSE-C"
+                    ]
+                }
+            }
+        ]
+    }
+}

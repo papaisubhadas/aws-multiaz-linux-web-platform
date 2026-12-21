@@ -1,0 +1,6 @@
+$ aws acm list-certificates --region eu-central-1 --query 'CertificateSummaryList[].[DomainName,Status]' --output table
+---------------------------------
+|       ListCertificates        |
++--------------------+----------+
+|  subhasankardas.in |  ISSUED  |
++--------------------+----------+

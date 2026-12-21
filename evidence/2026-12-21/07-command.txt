@@ -1,0 +1,6 @@
+$ aws ec2 describe-subnets --filters "Name=tag:Project,Values=aws-multiaz-linux-web-platform" --query 'Subnets[].[Tier:Tags[?Key==`Tier`]|[0].Value,AvailabilityZone,CidrBlock]' --output table
+
+aws: [ERROR]: An error occurred (ParamValidation): Bad value for --query Subnets[].[Tier:Tags[?Key==`Tier`]|[0].Value,AvailabilityZone,CidrBlock]: Expecting: comma, got: colon: Parse error at column 15, token ":" (COLON), for expression:
+"Subnets[].[Tier:Tags[?Key==`Tier`]|[0].Value,AvailabilityZone,CidrBlock]"
+                ^
+(exit code 252)

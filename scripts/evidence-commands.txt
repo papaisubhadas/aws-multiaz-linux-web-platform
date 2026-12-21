@@ -7,3 +7,7 @@ aws acm list-certificates --region eu-central-1 --query 'CertificateSummaryList[
 aws s3api get-object-lock-configuration --bucket "$(terraform -chdir=terraform/10-persistent output -raw backup_bucket)"
 aws s3api get-bucket-encryption --bucket "$(terraform -chdir=terraform/10-persistent output -raw backup_bucket)"
 dig +trace NS subhasankardas.in
+terraform -chdir=terraform/20-lab output
+aws ec2 describe-subnets --filters "Name=tag:Project,Values=aws-multiaz-linux-web-platform" --query 'Subnets[].[Tier:Tags[?Key==`Tier`]|[0].Value,AvailabilityZone,CidrBlock]' --output table
+aws ec2 describe-nat-gateways --filter "Name=tag:Layer,Values=lab" --query 'NatGateways[].[NatGatewayId,State]' --output table
+aws ssm describe-instance-information --query 'InstanceInformationList[].[InstanceId,PingStatus]' --output table

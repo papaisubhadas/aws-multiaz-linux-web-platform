@@ -1,0 +1,6 @@
+$ aws ec2 describe-nat-gateways --filter "Name=tag:Layer,Values=lab" --query 'NatGateways[].[NatGatewayId,State]' --output table
+----------------------------------------
+|          DescribeNatGateways         |
++------------------------+-------------+
+|  nat-05f24db95245304fc |  available  |
++------------------------+-------------+

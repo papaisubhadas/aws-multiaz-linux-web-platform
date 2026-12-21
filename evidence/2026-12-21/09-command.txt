@@ -1,0 +1,6 @@
+$ aws ssm describe-instance-information --query 'InstanceInformationList[].[InstanceId,PingStatus]' --output table
+-----------------------------------
+|   DescribeInstanceInformation   |
++----------------------+----------+
+|  i-0265fc7c0a97f2f80 |  Online  |
++----------------------+----------+

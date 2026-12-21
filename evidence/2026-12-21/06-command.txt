@@ -1,0 +1,19 @@
+$ terraform -chdir=terraform/20-lab output
+data_subnet_ids = [
+  "subnet-0de92dafe0a3b1213",
+  "subnet-028882316cbafe23b",
+]
+nat_gateway_ids = [
+  "nat-05f24db95245304fc",
+]
+private_subnet_ids = [
+  "subnet-0f468161a8aa1f235",
+  "subnet-08d695dd46ac3c100",
+]
+public_subnet_ids = [
+  "subnet-0a788694c3a41f7d2",
+  "subnet-0651896b25a3b0a1d",
+]
+ssm_connect_command = "aws ssm start-session --target i-0265fc7c0a97f2f80"
+test_instance_id = "i-0265fc7c0a97f2f80"
+vpc_id = "vpc-0e89cfc60a1122418"
