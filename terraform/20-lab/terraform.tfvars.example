@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars (git-ignored) and edit.
+owner = "your-name"
+
+# Optional:
+# single_nat_gateway   = false   # one NAT per AZ (more resilient, more cost)
+# enable_test_instance = false

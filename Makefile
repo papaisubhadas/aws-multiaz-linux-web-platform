@@ -2,8 +2,10 @@ SHELL := /usr/bin/env bash
 export PROJECT ?= aws-multiaz-linux-web-platform
 export REGION  ?= eu-central-1
 LAB_DIR := terraform/20-lab
+SESSION_HOURS ?= 4
 PERSIST_DIR := terraform/10-persistent
 STATE_BUCKET = $(shell terraform -chdir=terraform/00-bootstrap output -raw state_bucket 2>/dev/null)
+LAB_BACKEND = -backend-config="bucket=$(STATE_BUCKET)" -backend-config="key=20-lab/terraform.tfstate" -backend-config="region=$(REGION)" -backend-config="encrypt=true" -backend-config="use_lockfile=true"
 BACKEND_ARGS = -backend-config="bucket=$(STATE_BUCKET)" -backend-config="key=10-persistent/terraform.tfstate" -backend-config="region=$(REGION)" -backend-config="encrypt=true" -backend-config="use_lockfile=true"
 .DEFAULT_GOAL := help
 
@@ -38,13 +40,17 @@ persistent-apply: persistent-init ## Apply the persistent stack (asks for confir
 
 up: ## Create the lab stack (shows the plan, asks before applying)
 	@test -d $(LAB_DIR) || { echo "$(LAB_DIR) does not exist yet"; exit 1; }
-	terraform -chdir=$(LAB_DIR) init -input=false
-	terraform -chdir=$(LAB_DIR) plan -out=tfplan
+	@test -n "$(STATE_BUCKET)" || { echo "Run make bootstrap first"; exit 1; }
+	terraform -chdir=$(LAB_DIR) init -input=false $(LAB_BACKEND)
+	terraform -chdir=$(LAB_DIR) plan -out=tfplan -var="expires_at=$$(date -u -d '+$(SESSION_HOURS) hours' +%Y-%m-%dT%H:%M:%SZ)"
 	@read -r -p "Apply this plan? [y/N] " a; [ "$$a" = "y" ]
 	terraform -chdir=$(LAB_DIR) apply tfplan
+	@echo "Lab is up. It is planned to end in $(SESSION_HOURS) hours. Run: make down"
 
 down: ## Destroy the lab stack, then prove nothing billable is left
 	@test -d $(LAB_DIR) || { echo "$(LAB_DIR) does not exist yet"; exit 1; }
+	@test -n "$(STATE_BUCKET)" || { echo "Run make bootstrap first"; exit 1; }
+	terraform -chdir=$(LAB_DIR) init -input=false $(LAB_BACKEND)
 	terraform -chdir=$(LAB_DIR) destroy
 	$(MAKE) verify-clean
 
