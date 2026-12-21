@@ -1,0 +1,12 @@
+$ aws s3api get-object-lock-configuration --bucket "$(terraform -chdir=terraform/10-persistent output -raw backup_bucket)"
+{
+    "ObjectLockConfiguration": {
+        "ObjectLockEnabled": "Enabled",
+        "Rule": {
+            "DefaultRetention": {
+                "Mode": "GOVERNANCE",
+                "Days": 7
+            }
+        }
+    }
+}

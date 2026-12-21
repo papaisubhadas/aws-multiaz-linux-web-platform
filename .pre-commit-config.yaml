@@ -1,3 +1,4 @@
+exclude: ^evidence/
 # Run `pre-commit autoupdate` once to move these revs to the latest releases.
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks

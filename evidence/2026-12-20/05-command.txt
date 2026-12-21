@@ -1,0 +1,43 @@
+$ dig +trace NS subhasankardas.in
+
+; <<>> DiG 9.20.24-1ubuntu0.5-Ubuntu <<>> +trace NS subhasankardas.in
+;; global options: +cmd
+.			332130	IN	NS	a.root-servers.net.
+.			332130	IN	NS	b.root-servers.net.
+.			332130	IN	NS	c.root-servers.net.
+.			332130	IN	NS	d.root-servers.net.
+.			332130	IN	NS	e.root-servers.net.
+.			332130	IN	NS	f.root-servers.net.
+.			332130	IN	NS	g.root-servers.net.
+.			332130	IN	NS	h.root-servers.net.
+.			332130	IN	NS	i.root-servers.net.
+.			332130	IN	NS	j.root-servers.net.
+.			332130	IN	NS	k.root-servers.net.
+.			332130	IN	NS	l.root-servers.net.
+.			332130	IN	NS	m.root-servers.net.
+.			332130	IN	RRSIG	NS 8 0 518400 <ACCOUNT_ID>00 <ACCOUNT_ID>00 8763 . bh/ktEEml8siADBpgX3SJ3a9jJQg+9d1mHA7UyReoG3btk2zx6NRMlzK xhVP2mHI2yv/AVTVxYMnRpPwq1RD5hSiF06lttTnainLGAi/F4c8fO3r 1JWfwUHHZJtaIEA2CCnM85zNU1Po16+ENX4vsASbzgWmBPi/TuXugfNX OAEr/EGOkZL5P8+rrDstUdu90N6p+puACdhZJs4KOYqj2PW2WIuj6S/H 8nFo1toS2X/XvtFJFMPOgXRKiMYoqNhwJhN8oLIxe1M/knc0+qsctqsy IFFCuuyPZQ0FZ/EhJSJeLpVIcI6/AEuFczY0KHGUDVhaBRKUAL9JLGaQ KF4wiw==
+;; Received 1025 bytes from 127.0.0.53#53(127.0.0.53) in 10 ms
+
+in.			172800	IN	NS	ns1.registry.in.
+in.			172800	IN	NS	ns2.registry.in.
+in.			172800	IN	NS	ns3.registry.in.
+in.			172800	IN	NS	ns4.registry.in.
+in.			86400	IN	DS	10094 13 2 5824EE9A55ED72F0D46D2C3A511F393F05EFC27E73CBD1005BEBBC73 402B6186
+in.			86400	IN	RRSIG	DS 8 1 86400 <ACCOUNT_ID>00 <ACCOUNT_ID>00 8763 . jenXcDwQIuG1RtZbteQoyRY9uVLpHofFRO29bLmdxzZXcE6c+RGjZla+ qX8rlXH4I5JPo4ELwA6IgQvTSixYIvpw7DnHQX0GcnLq4gRk4neLbdr2 zHbWTJcftZShpBEXG9W+y/EeoTwjUPavl/oBEVbhBtLZ0WAlRHo1jKXS KuFnnSX9eudI0Qx5DI4+AHToffe5XAoorKPP/t6rSOoLBuLuPzyeny+X Q4s3717Cdq05V6d6xeYDNDtVXU8VyZxm7aD9zUF0uhCwzkC8J58Sb4oO c5OBGKXrDLNihE4jEksd3wb2Sv8JYuvVuSi6IP9jjMHu/kWweh6jUlOB 5QiuLQ==
+;; Received 638 bytes from 2001:500:2f::f#53(f.root-servers.net) in 12 ms
+
+subhasankardas.in.	900	IN	NS	ns-1260.awsdns-29.org.
+subhasankardas.in.	900	IN	NS	ns-450.awsdns-56.com.
+subhasankardas.in.	900	IN	NS	ns-703.awsdns-23.net.
+subhasankardas.in.	900	IN	NS	ns-1860.awsdns-40.co.uk.
+U7SMSLVEUS494O8DR4H483UN5SPUC1TU.in. 300 IN NSEC3 1 1 0 - U7UB8S485RVUNK2H8F23BU6LRI1GJL00 NS SOA RRSIG DNSKEY NSEC3PARAM
+U7SMSLVEUS494O8DR4H483UN5SPUC1TU.in. 300 IN RRSIG NSEC3 13 2 300 <ACCOUNT_ID>31 <ACCOUNT_ID>59 55175 in. ofJkhknbs1RExpl2/Zw//ISpIOi7itnH4OQ8Pjpj8RFNW9AaxTjJ2ZG5 B3DmU97TuS9g7TA9CDVYALaM7/SDmA==
+0LDJG39GA9PTCOM39SOHC7V197J5OFIT.in. 300 IN NSEC3 1 1 0 - 0LDUU2IQ94SUK0BOQ3KHAF3630573D2N NS DS RRSIG
+0LDJG39GA9PTCOM39SOHC7V197J5OFIT.in. 300 IN RRSIG NSEC3 13 2 300 <ACCOUNT_ID>43 <ACCOUNT_ID>06 55175 in. WdEBw+DOOgRHw4TAlQCwjy9xCCxsxxd34qp9JZDC+MJUI+GnIE0hI3wO t57DohSrRuv1ym1xcUoEOV41ng3+vw==
+;; Received 569 bytes from 64.96.2.1#53(ns2.registry.in) in 49 ms
+
+subhasankardas.in.	172800	IN	NS	ns-1260.awsdns-29.org.
+subhasankardas.in.	172800	IN	NS	ns-1860.awsdns-40.co.uk.
+subhasankardas.in.	172800	IN	NS	ns-450.awsdns-56.com.
+subhasankardas.in.	172800	IN	NS	ns-703.awsdns-23.net.
+;; Received 186 bytes from 2600:9000:5301:c200::1#53(ns-450.awsdns-56.com) in 5 ms
